@@ -1,0 +1,178 @@
+.login-container {
+  background: var(--app-bg);
+  background-image: radial-gradient(#d32f2f 0.5px, transparent 0.5px);
+  background-size: 30px 30px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-wrapper {
+  display: flex;
+  width: 900px;
+  min-height: 550px; /* Use min-height for zoom protection */
+  height: auto; 
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.brand-side {
+  flex: 1;
+  background: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* This keeps footer at bottom */
+  color: white;
+  padding: 40px 30px;
+}
+
+.form-side {
+  flex: 1.2;
+  padding: 40px 50px; /* Reduced vertical padding */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 25px; /* Reduced margin */
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 15px; /* Tighter spacing for 4 inputs */
+}
+
+.input-box span {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 20px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 15px 12px 50px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.input-box input:focus {
+  border-color: #001f3f;
+  background: #fffafa;
+}
+
+.login-btn {
+  width: 100%;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.mobile-logo,
+.mobile-text {
+    display: none; /* Tago muna by default */
+}
+
+/* Mobile adjustments (existing logic kept but cleaned) */
+@media (max-width: 768px) {
+    .login-container {
+        background: var(--primary-color); /* Maintained dark bg */
+        padding: 15px;
+    }
+
+    .login-wrapper {
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+        min-height: unset;
+        height: auto;
+        /* Maintained Glassmorphism */
+        background: rgba(255, 255, 255, 0.15) !important;
+        backdrop-filter: blur(15px) saturate(150%);
+        -webkit-backdrop-filter: blur(15px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hide-on-mobile {
+        display: none !important;
+    }
+
+    .form-side {
+        padding: 30px 20px;
+        width: 100% !important;
+        background: transparent !important;
+    }
+
+    .form-header h2 {
+        color: #ffffff;
+        text-align: center;
+    }
+
+    .form-header p {
+        text-align: center;
+    }
+
+    /* Input Boxes (Maintained Glass look) */
+    .input-box span {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .input-box input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+        padding: 14px 15px 14px 50px;
+    }
+
+    .input-box input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .input-box input:focus {
+        background: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .login-btn {
+        background: white !important; /* Standout button for mobile glass theme */
+        color: #000c18 !important;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Login Link Color for Dark Background */
+    .form-side > p, .form-side a {
+        color: rgba(255, 255, 255, 0.8) !important;
+    }
+    
+    .form-side a {
+        color: #fff !important;
+        text-decoration: underline !important;
+    }
+
+    .mobile-logo {
+      display: block !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+}
